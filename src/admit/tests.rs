@@ -1,7 +1,7 @@
 use std::assert_matches;
 
-use authenticate::admit::{Admit, Answer, Gated, Gates, Proving};
-use authenticate::present::{Channel, Identity, Presenter, Step};
+use identity::authenticate::admit::{Admit, Answer, Gated, Gates, Proving};
+use identity::authenticate::present::{Channel, Identity, Presenter, Step};
 use xcore::{Secret, SecretKind, SecretName};
 
 use super::*;

@@ -1,8 +1,8 @@
-# xmip-core-authenticate-caching-sha2-password
+# xmip-core-identity-caching-sha2-password
 
-Authenticate by `caching_sha2_password`, MySQL's default login plugin since 8.0, both sides: the scramble, the password in full under TLS or sealed to the server's RSA key, and a far end's cache, claims and checks. A technology of [xmip-core-authenticate](https://github.com/xmip-io/xmip-core-authenticate).
+Authenticate by `caching_sha2_password`, MySQL's default login plugin since 8.0, both sides: the scramble, the password in full under TLS or sealed to the server's RSA key, and a far end's cache, claims and checks. A technology of [xmip-core-identity](https://github.com/xmip-io/xmip-core-identity).
 
-The computation is the mechanism's own module's (the owner, 2026-12-04: *Each authentication should be in its module aka repo*). The MySQL and MariaDB transports keep the protocol's packets each step travels in, through xmip-core-library-mariadb, and bring the presenter into `xmip-service` (`authenticate-caching-sha2-password`). The inward side serves the System Tests' far ends.
+The computation is the mechanism's own module's (the owner, 2026-12-04: *Each authentication should be in its module aka repo*). The MySQL and MariaDB transports keep the protocol's packets each step travels in, through xmip-core-library-mariadb, and bring the presenter into `xmip-service` (`identity-caching-sha2-password`). The inward side serves the System Tests' far ends.
 
 Both directions:
 
@@ -11,8 +11,8 @@ Both directions:
   - the password in full, NUL ended, after `PERFORM_FULL_AUTHENTICATION` under TLS;
   - a request for the server's key (`REQUEST_PUBLIC_KEY`) in the clear;
   - the password masked with the nonce and sealed to that key with OAEP over SHA-1, as MySQL pads (`seal`).
-    `CachingSha2Presenter` presents a `password` identity this way in the plugin's form (`Frame::Plugin`, `caching_sha2_password`) through `authenticate::present`. It never sends the password as it is on a clear channel.
-- **The server** keeps an account cache (`Cache`), empty until a full login of the account passed the gates. The cache holds `SHA256(SHA256(password))` (`held`), never the password, and the scramble alone proves it after that (`proves`). `CachingSha2Inward` steps a client through `authenticate::admit`:
+    `CachingSha2Presenter` presents a `password` identity this way in the plugin's form (`Frame::Plugin`, `caching_sha2_password`) through `identity::authenticate::present`. It never sends the password as it is on a clear channel.
+- **The server** keeps an account cache (`Cache`), empty until a full login of the account passed the gates. The cache holds `SHA256(SHA256(password))` (`held`), never the password, and the scramble alone proves it after that (`proves`). `CachingSha2Inward` steps a client through `identity::authenticate::admit`:
   - a scramble the cache holds the account for is this mechanism's claim, the nonce and the scramble its proof, which `CachingSha2Authenticator` checks against the same cache; `FAST_AUTH_SUCCESS` goes back once the gates passed it;
   - otherwise it asks for `PERFORM_FULL_AUTHENTICATION`; the password arrives as it is under TLS, or sealed to the server's key in the clear, the key sent first where the client asks;
   - the password is a `password` claim, which the gates ask the store about as every password is asked, and the account is cached once they passed it;

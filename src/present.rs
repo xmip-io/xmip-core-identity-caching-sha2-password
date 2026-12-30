@@ -12,9 +12,9 @@
 //! the password as it is on a protected channel, and in the clear only
 //! sealed to the server's RSA key ([`crate::answer`]).
 
-use authenticate::AuthenticateError;
-use authenticate::mechanism;
-use authenticate::present::{
+use identity::authenticate::AuthenticateError;
+use identity::authenticate::mechanism;
+use identity::authenticate::present::{
     Channel, Exchange, Form, Frame, Identity, Presenter, Said, Step, unpresented,
 };
 use xcore::{Mechanism, SecretKind};

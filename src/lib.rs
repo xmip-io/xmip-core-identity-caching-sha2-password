@@ -27,9 +27,9 @@
 //! The mechanism in its own module, both directions (the owner,
 //! 2026-12-04: *Each authentication should be in its module aka repo*):
 //! outward, a `password` identity presented by this plugin
-//! ([`CachingSha2Presenter`], through `authenticate::present`); inward, a
+//! ([`CachingSha2Presenter`], through `identity::authenticate::present`); inward, a
 //! client's steps claimed for the gates ([`CachingSha2Inward`], through
-//! `authenticate::admit`): a scramble the server's [`Cache`] holds the
+//! `identity::authenticate::admit`): a scramble the server's [`Cache`] holds the
 //! account for, checked by [`CachingSha2Authenticator`], or the password in
 //! full, a `password` claim the gates ask the store about as every password
 //! is asked, cached once they passed it. The packets each step travels in
@@ -39,9 +39,9 @@
 
 use std::sync::LazyLock;
 
-use authenticate::AuthenticateError;
-use authenticate::zeroed::Zeroizing;
 use codec::digest::{Sha256, sha256};
+use identity::authenticate::AuthenticateError;
+use identity::authenticate::zeroed::Zeroizing;
 use rsa::pkcs1::DecodeRsaPublicKey;
 use rsa::pkcs8::{DecodePublicKey, EncodePublicKey, LineEnding};
 use rsa::{Oaep, PrivateKey, PublicKey};

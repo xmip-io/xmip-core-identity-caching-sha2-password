@@ -1,5 +1,5 @@
 //! The inward side a far end steps a `caching_sha2_password` login through
-//! (`authenticate::admit`), as a MySQL server does.
+//! (`identity::authenticate::admit`), as a MySQL server does.
 //!
 //! The first answer is a scramble. Where the server's [`Cache`] holds the
 //! account, the scramble is the claim: this mechanism's, its proof the
@@ -18,13 +18,13 @@ use std::collections::HashMap;
 use std::fmt;
 use std::sync::{Arc, Mutex};
 
-use authenticate::admit::{Claim, Claiming, Inward, Opening};
-use authenticate::mechanism as catalog;
-use authenticate::{AuthenticateError, Authenticator};
 use codec::hex;
 use context::Verified;
-use identify::Presented;
-use identify::evidence::PASSWORD;
+use identity::authenticate::admit::{Claim, Claiming, Inward, Opening};
+use identity::authenticate::mechanism as catalog;
+use identity::authenticate::{AuthenticateError, Authenticator};
+use identity::identify::Presented;
+use identity::identify::evidence::PASSWORD;
 use xcore::Mechanism;
 use xcore::lock::Locked;
 
